@@ -1,0 +1,41 @@
+version: '3.8'
+services:
+  db:
+    image: mysql:8.0
+    container_name: snake_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pwd
+      MYSQL_DATABASE: snake_game
+      MYSQL_USER: snake_user
+      MYSQL_PASSWORD: snake_pass
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  backend:
+    build: ./backend
+    container_name: snake_backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_USER: snake_user
+      DB_PASSWORD: snake_pass
+      DB_NAME: snake_game
+      PORT: 4000
+    depends_on:
+      - db
+    ports:
+      - "4000:4000"
+
+  web:
+    build: ./web
+    container_name: snake_web
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+volumes:
+  db_data:

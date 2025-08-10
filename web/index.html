@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لعبة الثعبان - Snake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>لعبة الثعبان (Snake)</h1>
+    <p class="controls">استخدم أسهم الكيبورد لتحريك الثعبان — أو اضغط W A S D</p>
+    <div id="game-area">
+      <canvas id="gameCanvas" width="400" height="400"></canvas>
+    </div>
+    <div class="info">
+      <span id="score">النتيجة: 0</span>
+      <button id="restartBtn">إعادة تشغيل</button>
+      <button id="saveBtn">حفظ النتيجة</button>
+    </div>
+
+    <h3>أعلى النقاط</h3>
+    <ol id="highscores"></ol>
+
+    <footer>
+      <small>مشروع بسيط — شغّله بواسطة Docker Compose على المنفذ 8080</small>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
